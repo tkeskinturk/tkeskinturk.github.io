@@ -3,7 +3,7 @@
   --grey: #676363;
   --hair: #d9d6d1;
   --paper: #faf9f6;
-  --accent: #00539b;   /* the one accent color: header links */
+  --accent: #aa0000;   /* the one accent color, same red as the CV: header links, section labels */
   --measure: 680px;    /* width of the text column on every page */
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --bs-body-bg: var(--paper);
@@ -70,10 +70,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoratio
   font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.4;
+  color: var(--accent);
   text-transform: lowercase;
 }
 .papers ul { list-style: none; margin: 0; padding: 0; }
-.papers li {   /* title | year, then details | code */
+.papers li {   /* title | year, then details; code is always right under the year */
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 1.5rem;
@@ -81,8 +82,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoratio
   margin: 0 0 15px;
 }
 .papers .t, .papers .i { grid-column: 1; }
+.papers .t, .papers .y { grid-row: 1; }
+.papers .i { grid-row: 2; }
 .papers .y, .papers .c { grid-column: 2; text-align: right; }
 .papers .y, .papers .i, .papers .c { font-size: 0.85rem; color: var(--grey); }
+.papers .c { grid-row: 1 / span 2; align-self: start; margin-top: 22.4px; }   /* one title line: 16px * 1.4 */
 
 /* ---------- writing list ---------- */
 /* one list, newest first (blog/_list.ejs): title | date, then summary and
@@ -115,7 +119,7 @@ body:not(.home) #title-block-header { display: block; margin: 0 0 1.75rem; paddi
 #title-block-header .post-meta a { color: var(--ink); text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 #title-block-header .post-meta a:hover { text-decoration-color: var(--accent); }
 body.writing #title-block-header { margin-bottom: 0.5rem; }
-body.writing #title-block-header h1.title { font-size: 0.85rem; line-height: 1.4; letter-spacing: 0; }   /* same as the homepage section labels */
+body.writing #title-block-header h1.title { font-size: 0.85rem; line-height: 1.4; letter-spacing: 0; color: var(--accent); }   /* same as the homepage section labels */
 
 body:not(.home) main.content { margin-top: 0; padding-top: 0; font-size: 16px; line-height: 1.55; }
 body:not(.home) main.content h2,
