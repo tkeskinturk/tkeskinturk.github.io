@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="R package for decomposing aggregate change in public opinion.">
 
 <title>Visualizing the Dynamics of Opinion Change – Turgut Keskintürk</title>
 <style>
@@ -162,16 +163,16 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../../styles.css">
 <meta property="og:title" content="Visualizing the Dynamics of Opinion Change – Turgut Keskintürk">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://tkeskinturk.github.io/blog/publicopin/index_files/figure-html/unnamed-chunk-2-1.png">
+<meta property="og:description" content="R package for decomposing aggregate change in public opinion.">
+<meta property="og:image" content="https://tkeskinturk.github.io/assets/assets_blog/publicopinA.png">
 <meta property="og:site_name" content="Turgut Keskintürk">
-<meta property="og:image:height" content="5000">
-<meta property="og:image:width" content="7000">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:width" content="1400">
 <meta name="twitter:title" content="Visualizing the Dynamics of Opinion Change – Turgut Keskintürk">
-<meta name="twitter:description" content="">
-<meta name="twitter:image" content="https://tkeskinturk.github.io/blog/publicopin/index_files/figure-html/unnamed-chunk-2-1.png">
-<meta name="twitter:image-height" content="5000">
-<meta name="twitter:image-width" content="7000">
+<meta name="twitter:description" content="R package for decomposing aggregate change in public opinion.">
+<meta name="twitter:image" content="https://tkeskinturk.github.io/assets/assets_blog/publicopinA.png">
+<meta name="twitter:image-height" content="1000">
+<meta name="twitter:image-width" content="1400">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -185,9 +186,9 @@ window.Quarto = {
     
 <!-- main -->
 <main class="content" id="quarto-document-content">
-<header id="top" class="gr" aria-label="Site">
+<header id="top" aria-label="Site">
   <a class="top-name" href="../../">Turgut Keskintürk</a>
-  <span class="top-role"><a href="mailto:turgut.keskinturk@duke.edu">Email</a> <a href="../../assets/tkeskinturk-CV.pdf">Vitae</a> <a href="https://scholar.google.com/citations?user=rPRZ-pMAAAAJ&amp;hl=en">Google Scholar</a> <a href="https://github.com/tkeskinturk">GitHub</a> <a href="https://bsky.app/profile/tkeskinturk.bsky.social">Bluesky</a> <a href="../../blog/">Writing</a></span>
+  <nav class="top-links" aria-label="Profile"><a href="mailto:turgut.keskinturk@duke.edu">Email</a> <a href="../../assets/tkeskinturk-CV.pdf">CV</a> <a href="https://scholar.google.com/citations?user=rPRZ-pMAAAAJ&amp;hl=en">Google Scholar</a> <a href="https://github.com/tkeskinturk">GitHub</a> <a href="https://bsky.app/profile/tkeskinturk.bsky.social">Bluesky</a> <a href="../../blog/">Writing</a></nav>
 </header>
 <script>
 (function () {
@@ -197,45 +198,25 @@ window.Quarto = {
 })();
 </script>
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Visualizing the Dynamics of Opinion Change</h1>
-</div>
-
-
-
-<div class="quarto-title-meta">
-
-    
-    <div>
-    <div class="quarto-title-meta-heading">Published</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">Mar 16, 2026</p>
-    </div>
-  </div>
-  
-    
-  </div>
-  
-
-
+<header id="title-block-header" class="quarto-title-block">
+<h1 class="title display-7">Visualizing the Dynamics of Opinion Change</h1>
+<div class="description">R package for decomposing aggregate change in public opinion.</div>
+<div class="post-meta"><span class="date">Mar 16, 2026</span><a href="https://github.com/tkeskinturk/opin">repository</a></div>
 </header>
 
 
-<p>We often present public opinion data as an average trend, typically using repeated estimates of a survey construct over time. This strategy is fine for overall description, but it obscures the fact that aggregate changes in public opinion can result from (1) people changing their minds, (2) the composition of the larger population changing, and (3) 1 and 2 happening simultaneously in ways that intensify a specific trend. Thus, a simple mean is generally silent on these distinctions <span class="citation" data-cites="keskinturk2025 vaisey2016">(<a href="#ref-keskinturk2025" role="doc-biblioref">Keskintürk, Bello, and Vaisey 2025</a>; <a href="#ref-vaisey2016" role="doc-biblioref">Vaisey and Lizardo 2016</a>)</span>.</p>
-<p>There is, however, a very straightforward way to pull these apart. <span class="citation" data-cites="beheim2012">Beheim and Baldini (<a href="#ref-beheim2012" role="doc-biblioref">2012</a>)</span> and <span class="citation" data-cites="sobchuk2025">Sobchuk and Beheim (<a href="#ref-sobchuk2025" role="doc-biblioref">2025</a>)</span> provide a very intuitive strategy to decompose any aggregate opinion change into a <strong>composition effect</strong> (changing group shares), a <strong>within-group effect</strong> (groups actually changing), and an <strong>interaction</strong> between the two. While their approach is applied to a census of individuals and not really tailored to public opinion data, the underlying logic is general enough that we might think about it in the context of opinion change.</p>
+
+<p>We often present public opinion as an average trend, typically using repeated estimates of a survey construct over time. This strategy is fine for description but it often obscures the fact that aggregate changes in public opinion can result from (1) people changing their minds, (2) the composition of the population changing, and (3) 1 and 2 happening simultaneously in ways that intensify a specific trend. A simple average is thus generally silent on these distinctions <span class="citation" data-cites="keskinturk2025 vaisey2016">(<a href="#ref-keskinturk2025" role="doc-biblioref">Keskintürk, Bello, and Vaisey 2026</a>; <a href="#ref-vaisey2016" role="doc-biblioref">Vaisey and Lizardo 2016</a>)</span>.</p>
+<p>There is, however, a very straightforward way to pull these apart. <span class="citation" data-cites="beheim2012">Beheim and Baldini (<a href="#ref-beheim2012" role="doc-biblioref">2012</a>)</span> and <span class="citation" data-cites="sobchuk2025">Sobchuk and Beheim (<a href="#ref-sobchuk2025" role="doc-biblioref">2025</a>)</span> provide a very intuitive strategy to decompose any aggregate opinion change into a <em>composition effect</em> (changing group shares), a <em>within-group effect</em> (groups actually changing), and an <em>interaction</em> between the two. While their approach is applied to a census of individuals and not really tailored to public opinion data, the underlying logic is general enough that we might think about it in the context of opinion change.</p>
 <p>I wrote a very simple R package, <a href="https://tkeskinturk.github.io/opin"><code>opin</code></a>, to implement this. You can install it from GitHub:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("devtools")</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"tkeskinturk/opin"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The visualization strategy follows the “decomposition plot” from <span class="citation" data-cites="beheim2012">Beheim and Baldini (<a href="#ref-beheim2012" role="doc-biblioref">2012</a>)</span>: rather than placing decomposed effects on an abstract axis, it anchors them on the empirical trajectory of the outcome, so that we can immediately see what is driving the trend at each point in time.</p>
-<p><br>
-</p>
+<p>The visualization strategy follows the “decomposition plot” from <span class="citation" data-cites="beheim2012">Beheim and Baldini (<a href="#ref-beheim2012" role="doc-biblioref">2012</a>)</span>: rather than placing decomposed effects on an abstract axis, it anchors them on the empirical trajectory of the outcome, so that we can see what is driving the trend at each point in time.</p>
 <section id="a-simple-illustration" class="level2">
 <h2 class="anchored" data-anchor-id="a-simple-illustration">A Simple Illustration</h2>
-<p>Let me illustrate why I think this strategy provides a better representation of public opinion change.</p>
-<p>I will look into the <code>racmar</code> variable from the General Social Survey, which asks whether respondents favor laws against interracial marriage between 1972 and 2002.</p>
+<p>Let me illustrate why I think this strategy provides a better representation of public opinion change. I will look into the <code>racmar</code> variable from the General Social Survey (GSS), which asks whether respondents favor laws against interracial marriage between 1972 and 2002.</p>
 <p>We can use Kieran Healy’s fantastic package, <a href="https://kjhealy.github.io/gssr/"><code>gssr</code></a>, for this task.</p>
-<div class="cell" data-layout-align="center">
+<div class="cell" data-layout-align="center" data-original.code="[&quot;## install `gssr` if necessary&quot;,&quot;# install.packages(&quot;,&quot;#   &quot;gssr&quot;,&quot;,&quot;#   repos = c(&quot;,&quot;#     &quot;https://kjhealy.r-universe.dev&quot;,&quot;,&quot;#     &quot;https://cloud.r-project.org&quot;&quot;,&quot;#   )&quot;,&quot;# )&quot;,&quot;library(gssr)&quot;,&quot;library(tidyverse)&quot;,&quot;&quot;,&quot;## load GSS data&quot;,&quot;data(&quot;gss_all&quot;, package = &quot;gssr&quot;)&quot;]">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="do">## install `gssr` if necessary</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages(</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   "gssr",</span></span>
@@ -251,7 +232,7 @@ window.Quarto = {
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"gss_all"</span>, <span class="at">package =</span> <span class="st">"gssr"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Let’s see how the support for such laws changed over time:</p>
-<div class="cell" data-layout-align="center">
+<div class="cell" data-layout-align="center" data-original.code="[&quot;## wrangle&quot;,&quot;d <- gss_all |>&quot;,&quot;  select(period = year, cohort, racmar, wt = wtssps) |>&quot;,&quot;  drop_na() |>&quot;,&quot;  mutate(&quot;,&quot;    ## 1 = favor law against racial intermarriage&quot;,&quot;    racmar = if_else(racmar == 2, 0L, 1L)&quot;,&quot;  )&quot;,&quot;&quot;,&quot;## look at trends&quot;,&quot;d |>&quot;,&quot;  summarize(&quot;,&quot;    ymean = weighted.mean(&quot;,&quot;      x = racmar,&quot;,&quot;      w = wt ## my apologies to the GSS board&quot;,&quot;    ),&quot;,&quot;    .by = &quot;period&quot;&quot;,&quot;  ) |>&quot;,&quot;  ggplot(&quot;,&quot;    aes(&quot;,&quot;      x = period,&quot;,&quot;      y = ymean&quot;,&quot;    )&quot;,&quot;  ) +&quot;,&quot;  geom_line() +&quot;,&quot;  geom_point() +&quot;,&quot;  labs(x = &quot;Year&quot;, y = &quot;% Support&quot;) +&quot;,&quot;  theme_minimal() +&quot;,&quot;  scale_y_continuous(&quot;,&quot;    limits = c(0.1, 0.4),&quot;,&quot;    breaks = seq(&quot;,&quot;      from = 0.1, to = 0.4, by = 0.1&quot;,&quot;    ),&quot;,&quot;    labels = scales::percent_format()&quot;,&quot;  ) +&quot;,&quot;  scale_x_continuous(&quot;,&quot;    breaks = seq(&quot;,&quot;      from = 1972, to = 2002, by = 10&quot;,&quot;    )&quot;,&quot;  )&quot;]">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="do">## wrangle</span></span>
@@ -298,14 +279,15 @@ window.Quarto = {
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption><strong>Figure 1.</strong> Share of respondents who favor laws against interracial marriage.</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>This is a striking decline, but this mean trend does not tell us whether the decline comes from people changing their minds or from the population itself changing over time.</p>
 <p>Here is how <code>opin</code> handles this issue. Let’s load it first:</p>
-<div class="cell" data-layout-align="center">
+<div class="cell" data-layout-align="center" data-original.code="[&quot;## install `opin` if necessary&quot;,&quot;# install.packages(&quot;devtools&quot;)&quot;,&quot;# devtools::install_github(&quot;tkeskinturk/opin&quot;)&quot;,&quot;library(opin)&quot;]">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="do">## install `opin` if necessary</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("devtools")</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># devtools::install_github("tkeskinturk/opin")</span></span>
@@ -317,8 +299,8 @@ window.Quarto = {
 <li>the groups themselves may be changing their opinions, or</li>
 <li>both may be happening simultaneously in ways that intensify a specific trend.</li>
 </ul>
-<p>To evaluate this, I first calculate a cohort and period level support for laws against interracial marriage:</p>
-<div class="cell" data-layout-align="center">
+<p>To evaluate this, I first calculate support by cohort and period:</p>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;s <- d |>&quot;,&quot;  mutate(&quot;,&quot;    ## choosing 5-year bands for period and cohort values&quot;,&quot;    period = floor(period / 5) * 5,&quot;,&quot;    cohort = floor(cohort / 5) * 5&quot;,&quot;  ) |>&quot;,&quot;  summarise(&quot;,&quot;    y = weighted.mean(racmar, wt),&quot;,&quot;    n = n(),&quot;,&quot;    .by = c(period, cohort)&quot;,&quot;  ) |>&quot;,&quot;  mutate(share = n / sum(n), .by = period) |>&quot;,&quot;  arrange(period, cohort)&quot;,&quot;print(s)&quot;]">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span></span>
@@ -355,7 +337,7 @@ window.Quarto = {
 </div>
 <p>Here, <code>y</code> is average support, <code>n</code> is the number of individuals in the GSS from a particular cohort <span class="math inline">c</span> and period <span class="math inline">p</span>, and <code>share</code> is the share of that cohort in the larger population.</p>
 <p>We can then feed this data into <code>decomp</code> from the <code>opin</code> package:</p>
-<div class="cell" data-layout-align="center">
+<div class="cell" data-layout-align="center" data-original.code="[&quot;## apply&quot;,&quot;res <- decomp(&quot;,&quot;  data  = s,&quot;,&quot;  tname = &quot;period&quot;,&quot;,&quot;  gname = &quot;cohort&quot;,&quot;,&quot;  yname = &quot;y&quot;,&quot;,&quot;  sname = &quot;share&quot;&quot;,&quot;)&quot;,&quot;&quot;,&quot;## print&quot;,&quot;res |> glimpse()&quot;]">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="do">## apply</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">decomp</span>(</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data  =</span> s,</span>
@@ -387,7 +369,7 @@ $ R           &lt;dbl&gt; -0.0022227176, 0.0027392624, 0.0033180876, -0.00153449
 <li><strong>R</strong>: interaction of <strong>C</strong> and <strong>W</strong>.</li>
 </ul>
 <p>And we can visualize these shares as follows:</p>
-<div class="cell" data-layout-align="center">
+<div class="cell" data-layout-align="center" data-original.code="[&quot;decompPlot(res) + &quot;,&quot;  labs(title = &quot;% Favoring Laws Against Interracial Marriage&quot;) +&quot;,&quot;    scale_y_continuous(&quot;,&quot;    limits = c(0.1, 0.4),&quot;,&quot;    breaks = seq(&quot;,&quot;      from = 0.1, to = 0.4, by = 0.1&quot;,&quot;    ),&quot;,&quot;    labels = scales::percent_format()&quot;,&quot;  )&quot;]">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">decompPlot</span>(res) <span class="sc">+</span> </span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"% Favoring Laws Against Interracial Marriage"</span>) <span class="sc">+</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(</span>
@@ -400,7 +382,8 @@ $ R           &lt;dbl&gt; -0.0022227176, 0.0027392624, 0.0033180876, -0.00153449
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption><strong>Figure 2.</strong> The decline split into composition, within-cohort change, and their interaction, with periods and cohorts in 5-year bands.</figcaption>
 </figure>
 </div>
 </div>
@@ -439,7 +422,7 @@ Algebraic Derivation (Open at Your Own Peril)
 <p><span class="math display">
 G' = G + I - E
 </span></p>
-<p>where <span class="math inline">I</span> groups begin contributing to the population at time <span class="math inline">t</span> (e.g., new cohorts reaching survey age), <span class="math inline">E</span> groups stop contributing after <span class="math inline">t - 1</span> (e.g., cohorts dying out), and <span class="math inline">G - E</span> groups persisting.</p>
+<p>where <span class="math inline">I</span> groups begin contributing to the population at time <span class="math inline">t</span> (e.g., new cohorts reaching survey age), <span class="math inline">E</span> groups stop contributing after <span class="math inline">t - 1</span> (e.g., cohorts dying out), and <span class="math inline">G - E</span> groups persist.</p>
 </section>
 <section id="decomposition-terms" class="level3">
 <h3 class="anchored" data-anchor-id="decomposition-terms">Decomposition Terms</h3>
@@ -479,7 +462,7 @@ R_t = \sum_{g \in G \cap G' } (s_{g, t} - s_{g, t - 1}) (\bar{y}_{g, t} - \bar{y
 <li>No differential survey participation by <span class="math inline">y</span> level within groups.</li>
 </ul></li>
 <li><strong>Assumption 2</strong>: All population shares <span class="math inline">s_{g,t}</span> and group means <span class="math inline">\bar{y}_{g,t}</span> are measured without error to ensure the decomposition holds exactly. This can be relaxed depending on the application.</li>
-<li><strong>Assumption 3</strong>: Boundaries between groups <span class="math inline">g</span> are stable and exogeneous to the outcome.</li>
+<li><strong>Assumption 3</strong>: Boundaries between groups <span class="math inline">g</span> are stable and exogenous to the outcome.</li>
 <li><strong>Assumption 4</strong>: The decomposition is additive and separable, such that mean change in group <span class="math inline">g</span> cannot depend on the changing size of another group <span class="math inline">g'</span>.</li>
 </ul>
 </section>
@@ -492,7 +475,7 @@ R_t = \sum_{g \in G \cap G' } (s_{g, t} - s_{g, t - 1}) (\bar{y}_{g, t} - \bar{y
 <li><p>Substitute the population means using group shares <span class="math inline">s</span> and group means <span class="math inline">\bar{y}</span>: <span class="math display">
 \Delta \bar{y}_t = \sum_{g \in G \cup G'} s_{g, t} \bar{y}_{g, t} - s_{g, t - 1} \bar{y}_{g, t - 1} \ \tag{2}
 </span></p></li>
-<li><p>Separate the summation by group type (persisting, entrance, and exiting):</p></li>
+<li><p>Separate the summation by group type (persisting, entering, and exiting):</p></li>
 </ol>
 <p><span class="math display">
 \Delta \bar{y}_t =
@@ -569,13 +552,13 @@ R_t = \sum_{g \in G \cap G' } (s_{g, t} - s_{g, t - 1}) (\bar{y}_{g, t} - \bar{y
 Beheim, Bret A, and Ryan Baldini. 2012. <span>“Evolutionary <span>Decomposition</span> and the <span>Mechanisms</span> of <span>Cultural</span> <span>Change</span>.”</span> <em>Cliodynamics: The Journal of Quantitative History and Cultural Evolution</em> 3 (2): 217–33. <a href="https://doi.org/10.21237/C7CLIO3212123">https://doi.org/10.21237/C7CLIO3212123</a>.
 </div>
 <div id="ref-keskinturk2025" class="csl-entry" role="listitem">
-Keskintürk, Turgut, Pablo Bello, and Stephen Vaisey. 2025. <span>“The <span>Promises</span> and <span>Pitfalls</span> of <span>Using</span> <span>Panel</span> <span>Data</span> to <span>Understand</span> <span>Individual</span> <span>Belief</span> <span>Change</span>.”</span> <em>Political Psychology</em>, July. <a href="https://doi.org/10.1111/pops.70056">https://doi.org/10.1111/pops.70056</a>.
+Keskintürk, Turgut, Pablo Bello, and Stephen Vaisey. 2026. <span>“The <span>Promises</span> and <span>Pitfalls</span> of <span>Using</span> <span>Panel</span> <span>Data</span> to <span>Understand</span> <span>Individual</span> <span>Belief</span> <span>Change</span>.”</span> <em>Political Psychology</em> 47 (2): e70056. <a href="https://doi.org/10.1111/pops.70056">https://doi.org/10.1111/pops.70056</a>.
 </div>
 <div id="ref-sobchuk2025" class="csl-entry" role="listitem">
 Sobchuk, Oleg, and Bret Beheim. 2025. <span>“Does <span>Literature</span> <span>Evolve</span> <span>One</span> <span>Funeral</span> at a <span>Time</span>?”</span> <em>Proceedings of the Royal Society B: Biological Sciences</em> 292 (2040): 20242033. <a href="https://doi.org/10.1098/rspb.2024.2033">https://doi.org/10.1098/rspb.2024.2033</a>.
 </div>
 <div id="ref-vaisey2016" class="csl-entry" role="listitem">
-Vaisey, Stephen, and Omar Lizardo. 2016. <span>“Cultural <span>Fragmentation</span> or <span>Acquired</span> <span>Dispositions</span>? <span>A</span> <span>New</span> <span>Approach</span> to <span>Accounting</span> for <span>Patterns</span> of <span>Cultural</span> <span>Change</span>.”</span> <em>Socius: Sociological Research for a Dynamic World</em> 2: 237802311666972. <a href="https://doi.org/10.1177/2378023116669726">https://doi.org/10.1177/2378023116669726</a>.
+Vaisey, Stephen, and Omar Lizardo. 2016. <span>“Cultural <span>Fragmentation</span> or <span>Acquired</span> <span>Dispositions</span>? <span>A</span> <span>New</span> <span>Approach</span> to <span>Accounting</span> for <span>Patterns</span> of <span>Cultural</span> <span>Change</span>.”</span> <em>Socius: Sociological Research for a Dynamic World</em> 2: 2378023116669726. <a href="https://doi.org/10.1177/2378023116669726">https://doi.org/10.1177/2378023116669726</a>.
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

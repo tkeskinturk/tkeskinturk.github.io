@@ -63,9 +63,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-project','listing-website','listing-date-format','listing-format','listing-language','listing-title','listing-description','listing-date','listing-image','listing-reference-location','listing-bibliography','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-github',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description"],
+      searchColumns: ["listing-project","listing-website","listing-date-format","listing-format","listing-language","listing-title","listing-description","listing-date","listing-image","listing-reference-location","listing-bibliography","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-github"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -138,12 +138,20 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css">
 <meta property="og:title" content="writing – Turgut Keskintürk">
+<meta property="og:image" content="https://tkeskinturk.github.io/assets/assets_blog/publicopinA.png">
 <meta property="og:site_name" content="Turgut Keskintürk">
+<meta property="og:image:alt" content="">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:width" content="1400">
 <meta name="twitter:title" content="writing – Turgut Keskintürk">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://tkeskinturk.github.io/assets/assets_blog/publicopinA.png">
+<meta name="twitter:image:alt" content="">
+<meta name="twitter:image-height" content="1000">
+<meta name="twitter:image-width" content="1400">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="writing fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
 <!-- content -->
@@ -153,9 +161,9 @@ window.Quarto = {
     
 <!-- main -->
 <main class="content" id="quarto-document-content">
-<header id="top" class="gr" aria-label="Site">
+<header id="top" aria-label="Site">
   <a class="top-name" href="../">Turgut Keskintürk</a>
-  <span class="top-role"><a href="mailto:turgut.keskinturk@duke.edu">Email</a> <a href="../assets/tkeskinturk-CV.pdf">Vitae</a> <a href="https://scholar.google.com/citations?user=rPRZ-pMAAAAJ&amp;hl=en">Google Scholar</a> <a href="https://github.com/tkeskinturk">GitHub</a> <a href="https://bsky.app/profile/tkeskinturk.bsky.social">Bluesky</a> <a href="../blog/">Writing</a></span>
+  <nav class="top-links" aria-label="Profile"><a href="mailto:turgut.keskinturk@duke.edu">Email</a> <a href="../assets/tkeskinturk-CV.pdf">CV</a> <a href="https://scholar.google.com/citations?user=rPRZ-pMAAAAJ&amp;hl=en">Google Scholar</a> <a href="https://github.com/tkeskinturk">GitHub</a> <a href="https://bsky.app/profile/tkeskinturk.bsky.social">Bluesky</a> <a href="../blog/">Writing</a></nav>
 </header>
 <script>
 (function () {
@@ -165,22 +173,8 @@ window.Quarto = {
 })();
 </script>
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">writing</h1>
-</div>
-
-
-
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
-
+<header id="title-block-header" class="quarto-title-block">
+<h1 class="title display-7">writing</h1>
 </header>
 
 
@@ -188,78 +182,60 @@ window.Quarto = {
 
 
 
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-listing-date-sort="1773633600000" data-listing-file-modified-sort="1794926556000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2097">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../blog/publicopin/index.html" class="no-external">Visualizing the Dynamics of Opinion Change</a>
-</h3>
+
+<div class="quarto-listing quarto-listing-container-custom" id="listing-listing">
+<div class="entries list">
+
+<div class="entry" data-index="0" data-listing-date-sort="1773633600000" data-listing-file-modified-sort="1798387947668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2123">
+<a class="entry-title" href="../blog/publicopin/index.html">Visualizing the Dynamics of Opinion Change</a>
+<span class="entry-date">Mar 16, 2026</span>
+<div class="entry-about">
+<p>R package for decomposing aggregate change in public opinion.</p>
+<p><a href="https://github.com/tkeskinturk/opin">repository</a></p>
 </div>
-<div class="metadata">
-<a href="../blog/publicopin/index.html" class="no-external">
-<div class="listing-date">
-Mar 16, 2026
+<a class="entry-image" href="../blog/publicopin/index.html" tabindex="-1" aria-hidden="true"><img src="../assets/assets_blog/publicopinA.png" alt=""></a>
 </div>
-</a>
+
+<div class="entry" data-index="1" data-listing-date-sort="1754539200000" data-listing-file-modified-sort="1798387947668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="830">
+<a class="entry-title" href="../blog/habitus/index.html">Let’s Cancel Habitus Before It Explains Something Else</a>
+<span class="entry-date">Aug 7, 2025</span>
+<div class="entry-about">
+<p>On a recent debate in the American Sociological Review, and why habitus does not do proper explanatory work.</p>
+
 </div>
+<a class="entry-image" href="../blog/habitus/index.html" tabindex="-1" aria-hidden="true"><img src="../assets/assets_blog/habitusA.png" alt=""></a>
 </div>
-<div class="quarto-post image-right" data-index="1" data-listing-date-sort="1754539200000" data-listing-file-modified-sort="1794926256000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="875">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../blog/habitus/index.html" class="no-external">Let’s Cancel Habitus Before It Explains Something Else</a>
-</h3>
+
+<div class="entry" data-index="2" data-listing-date-sort="1746590400000" data-listing-file-modified-sort="1798385460556" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="573">
+<a class="entry-title" href="../blog/resentment/index.html">Racial Resentment &amp; Trump Voting from 2016 to 2024</a>
+<span class="entry-date">May 7, 2025</span>
+<div class="entry-about">
+<p>Following non-Hispanic Whites across three waves of the ANES, to see whether changes in racial resentment predict changes in Trump vote.</p>
+<p><a href="https://github.com/tkeskinturk/resentment">repository</a></p>
 </div>
-<div class="metadata">
-<a href="../blog/habitus/index.html" class="no-external">
-<div class="listing-date">
-Aug 7, 2025
+<a class="entry-image" href="../blog/resentment/index.html" tabindex="-1" aria-hidden="true"><img src="../assets/assets_blog/resentmentA.png" alt=""></a>
 </div>
-</a>
+
+<div class="entry" data-index="3" data-listing-date-sort="1743998400000" data-listing-file-modified-sort="1798387947668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="823">
+<a class="entry-title" href="../blog/preferences/index.html">Endogenizing Cultural Preferences: A Futile Task for Social Science?</a>
+<span class="entry-date">Apr 7, 2025</span>
+<div class="entry-about">
+<p>On the origins of individual preferences.</p>
+
 </div>
+<a class="entry-image" href="../blog/preferences/index.html" tabindex="-1" aria-hidden="true"><img src="../assets/assets_blog/preferencesA.png" alt=""></a>
 </div>
-<div class="quarto-post image-right" data-index="2" data-listing-date-sort="1746590400000" data-listing-file-modified-sort="1794925909000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="535">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../blog/resentment/index.html" class="no-external">Racial Resentment &amp; Trump Voting from 2016 to 2024</a>
-</h3>
+
+<div class="entry" data-index="4" data-listing-date-sort="1696910400000" data-listing-file-modified-sort="1798387947668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="637">
+<a class="entry-title" href="../blog/inequality/index.html">Sociology's Inequality Problem</a>
+<span class="entry-date">Oct 10, 2023</span>
+<div class="entry-about">
+<p>How often do articles in top sociology journals mention inequality, and what does this mean for the discipline?</p>
+<p><a href="https://github.com/tkeskinturk/inequality_sociology">repository</a></p>
 </div>
-<div class="metadata">
-<a href="../blog/resentment/index.html" class="no-external">
-<div class="listing-date">
-May 7, 2025
+<a class="entry-image" href="../blog/inequality/index.html" tabindex="-1" aria-hidden="true"><img src="../assets/assets_blog/inequalityA.jpg" alt=""></a>
 </div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="3" data-listing-date-sort="1743998400000" data-listing-file-modified-sort="1794925003000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="856">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../blog/preferences/index.html" class="no-external">Endogenizing Cultural Preferences: A Futile Task for Social Science?</a>
-</h3>
-</div>
-<div class="metadata">
-<a href="../blog/preferences/index.html" class="no-external">
-<div class="listing-date">
-Apr 7, 2025
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="4" data-listing-date-sort="1696910400000" data-listing-file-modified-sort="1794925872000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="686">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../blog/inequality/index.html" class="no-external">Sociology’s Inequality Problem</a>
-</h3>
-</div>
-<div class="metadata">
-<a href="../blog/inequality/index.html" class="no-external">
-<div class="listing-date">
-Oct 10, 2023
-</div>
-</a>
-</div>
-</div>
+
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
 </div></main> <!-- /main -->
